@@ -9,7 +9,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <section class="caps" id="caps" aria-labelledby="caps-h">
   <div class="wrap sec-head">
-    <p class="kicker">{t.caps.kicker}</p>
     <h2 class="h2" id="caps-h">{t.caps.h}</h2>
     <p class="lead">{t.caps.sub}</p>
   </div>
@@ -32,8 +31,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           ))}
         </ol>
         <div class="caps-stage">
-          <div class="caps-count" aria-hidden="true" data-caps-count>01</div>
-          <div class="phone glow">
+          <div class="phone">
             <div class="screen">
               {items.map((it, i) => (
                 <div class:list={['cap-shot', { on: i === 0 }]} data-cap-shot={i}>

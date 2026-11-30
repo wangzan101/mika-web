@@ -24,27 +24,19 @@ export const copy = {
       sub: 'Mika 是住在你手机里的 AI 助手：操作 App、上网、跑代码、出图、接打电话。它在一块看不见的屏幕上干活，你的手机照常用。',
       dl: '下载 APK',
       star: 'Star on GitHub',
-      stats: [
-        { k: 'stars', label: 'GitHub Star' },
-        { k: '#1', label: 'Kotlin 日榜 / 周榜' },
-        { k: '0', label: 'Mika 服务器' },
-      ],
-      you: '你的屏幕 · 照常用',
-      bot: '后台屏 · Mika 在干活',
-      duoAlt: '真实录屏：左边是你照常在用的手机屏幕，右边是 Mika 在后台屏上发微信',
+      shot: '真机录屏：刷着视频点一下胶囊，说「美团上点一份上次那家的外卖」。视频没停，它停在下单前等你确认。',
+      shotAlt: '真机录屏：一边看视频，一边让 Mika 在悬浮胶囊里打开美团，找到上次那家店，停在下单前等确认',
     },
     film: {
-      kicker: '一分钟看懂',
-      h: '你刷你的手机，它办它的事。',
+      h: '一分钟看懂 Mika',
       sub: '说「比比附近三家奶茶，做成表格」，Mika 在后台屏上打开外卖 App 逐家比价，再把表格交回对话。',
       alt: 'Mika 介绍动画：说一句话，Mika 在后台屏上逐家比价，做成表格；接着是三段真机录屏',
     },
     caps: {
-      kicker: '它能做什么',
-      h: '一句话，八类事。',
+      h: '它能做什么',
       sub: '下面都是测试机上的真实录屏和截图。',
       items: [
-        { t: '操作任意 App', say: '美团上点一份上次那家的外卖', d: '像人一样看屏幕、找按钮，不用 App 开放接口。刷着视频点胶囊说，视频不停；停在下单前等你同意。', m: v('app-capsule-order') },
+        { t: '操作任意 App', say: '把前三家都在大众点评收藏', d: '在小红书刷到一串咖啡店，点胶囊问这一屏，它在后台打开大众点评逐个收藏。像人一样看屏幕、找按钮，不用 App 开放接口。', m: v('app-ask-screen-save') },
         { t: '上网查资料', say: '对比 iPhone 17 Pro 和小米 17 Pro，做成表格', d: '内置电脑版浏览器，登录过的网站保持登录，能下载上传。翻完官网和评测，表格附上来源。', m: v('web-compare-phones') },
         { t: '文件与计算', say: '看看上个月钱都花哪了，画个图', d: '每个对话一个 Linux 沙箱，能跑 Python、Node 和 shell。回你一张图和几句结论。', m: v('files-bill-chart') },
         { t: '生成图片和视频', say: '给周末的读书会做一张海报', d: '出图，另附能直接打印的 A4 PDF。画图用 OpenAI 或 Gemini，做视频用火山方舟 Seedance，都用你自己的 Key。', m: img('gen-poster') },
@@ -55,10 +47,9 @@ export const copy = {
       ],
     },
     anywhere: {
-      kicker: '在哪都能叫它',
-      h: '不用打开 Mika，也能叫它干活。',
+      h: '在哪都能叫它',
       items: [
-        { t: '悬浮胶囊 · 问这一屏', d: '在别的 App 里点一下胶囊，把眼前这一屏发给它：「把前三家都在大众点评收藏」。', m: v('app-ask-screen-save') },
+        { t: '悬浮胶囊 · 问这一屏', d: '在别的 App 里点一下胶囊，把眼前这一屏发给它，比如「这个怎么回」。', m: v('ask-screen-reply') },
         { t: '人在外面，微信里发一句', d: '结果发回微信；飞书也一样。', m: v('remote-wechat') },
         { t: '电脑上的 AI 也能派活', d: 'Claude Code、Codex 一句话，手机上就办起来。', m: v('remote-computer'), wide: true },
       ],
@@ -68,12 +59,11 @@ export const copy = {
       ],
     },
     wall: {
-      kicker: '真实成品',
-      h: '它真的会干活。',
+      h: '更多真机录屏',
       sub: '全部来自测试机的真实录屏，隐私内容已打码。',
       items: [
         { t: '开屏广告，一闪就跳过', m: v('skip-splash-ad') },
-        { t: '问这一屏：「这个怎么回」', m: v('ask-screen-reply') },
+        { t: '最近 7 天用得最多的 App，几秒排好', m: v('data-app-usage') },
         { t: '票据照片合成一个 PDF', m: v('files-receipts-pdf') },
         { t: '演示一遍，它就学会了', m: v('teach-skill') },
         { t: '读书会海报，附 A4 PDF', m: img('gen-poster') },
@@ -81,9 +71,7 @@ export const copy = {
       ],
     },
     trust: {
-      kicker: '放心用',
-      h1: '你的手机，',
-      h2: '直连你选的模型。',
+      h: '隐私与安全',
       sub: '中间没有 Mika 服务器。你说的话和屏幕内容，只发给你设置的模型服务商。',
       points: [
         { t: '没有 Mika 服务器', d: 'API Key 和记忆在手机上加密保存，对话和运行记录留在本机，检查更新只连 GitHub。' },
@@ -96,8 +84,7 @@ export const copy = {
       providers: ['DeepSeek', '通义千问', 'Kimi', '智谱', '火山方舟', 'MiniMax', 'OpenAI', 'Anthropic', 'Gemini', 'xAI', 'OpenRouter', 'Mistral', '硅基流动', '腾讯混元', 'Ollama', 'LM Studio'],
     },
     get: {
-      kicker: '免费下载',
-      h: '装上，说句话试试。',
+      h: '下载 Mika',
       dl: '下载 APK',
       arm: 'arm64 版',
       latest: '最新版本',
@@ -115,7 +102,7 @@ export const copy = {
       agentPrompt: '请按 https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.md 的步骤，帮我把 Mika 安装到通过 USB 连着的安卓手机上。',
       copy: '复制',
       copied: '已复制',
-      starH: '喜欢，就点颗星',
+      starH: '在 GitHub 点个 Star',
       starD: 'Mika 没有服务器，也没有推广预算。Star 是它被更多人看到的方式。',
     },
     foot: {
@@ -146,27 +133,19 @@ export const copy = {
       sub: 'Mika is the AI assistant that lives in your phone. It operates apps, browses the web, runs code, makes images and handles calls, all on a hidden background screen, so you keep using your phone as usual.',
       dl: 'Download APK',
       star: 'Star on GitHub',
-      stats: [
-        { k: 'stars', label: 'GitHub stars' },
-        { k: '#1', label: 'Kotlin daily & weekly' },
-        { k: '0', label: 'Mika servers' },
-      ],
-      you: 'Your screen · still yours',
-      bot: 'Background screen · Mika at work',
-      duoAlt: 'Real screen recording: your phone screen on the left, Mika sending a WeChat message on its background screen on the right',
+      shot: 'Real recording: while a video plays, tap the capsule and say "order the same takeout as last time on Meituan". The video keeps going; Mika stops before checkout for your OK.',
+      shotAlt: 'Real screen recording: while watching a video, Mika opens Meituan in the floating capsule, finds last time\'s restaurant and stops before checkout',
     },
     film: {
-      kicker: 'In one minute',
-      h: 'You keep scrolling. It gets the job done.',
+      h: 'Mika in one minute',
       sub: 'Say "compare three milk tea shops nearby and make a table", and Mika opens a delivery app on its background screen, compares them one by one and hands back a table.',
       alt: 'Mika intro animation: one sentence, Mika compares shops on its background screen and builds a table, followed by three real screen recordings',
     },
     caps: {
-      kicker: 'What it can do',
-      h: 'One sentence. Eight kinds of things.',
+      h: 'What it can do',
       sub: 'Everything here is a real screen recording or screenshot from a test phone.',
       items: [
-        { t: 'Operate any app', say: 'Order the same takeout as last time on Meituan', d: 'Reads the screen and finds buttons like a person, no per-app integration. Said from the capsule while a video plays; it stops before checkout for your OK.', m: v('app-capsule-order') },
+        { t: 'Operate any app', say: 'Save the top three on Dianping', d: 'Looking at a list of cafés on Xiaohongshu, tap the capsule and ask about this screen; it opens Dianping in the background and saves them one by one. Reads the screen and finds buttons like a person, no per-app integration.', m: v('app-ask-screen-save') },
         { t: 'Browse the web', say: 'Compare the iPhone 17 Pro and Xiaomi 17 Pro in a table', d: 'A built-in desktop-class browser that stays signed in, downloads and uploads. Reads official sites and reviews; sources included.', m: v('web-compare-phones') },
         { t: 'Files and computing', say: 'Where did my money go last month? Draw a chart', d: 'Each conversation has a Linux sandbox that runs Python, Node and shell. Replies with a chart and takeaways.', m: v('files-bill-chart') },
         { t: 'Images and videos', say: "Make a poster for this weekend's book club", d: 'Plus an A4 PDF ready to print. Images with OpenAI or Gemini, videos with Volcengine Ark Seedance, all on your own key.', m: img('gen-poster') },
@@ -177,10 +156,9 @@ export const copy = {
       ],
     },
     anywhere: {
-      kicker: 'Call it from anywhere',
-      h: "You don't even need to open Mika.",
+      h: 'Call it from anywhere',
       items: [
-        { t: 'Floating capsule · Ask about this screen', d: 'In any app, tap the capsule and send it what you are looking at: "save the top three on Dianping".', m: v('app-ask-screen-save') },
+        { t: 'Floating capsule · Ask about this screen', d: 'In any app, tap the capsule and send it what you are looking at, like "how should I reply to this?"', m: v('ask-screen-reply') },
         { t: 'Out and about? Send one line in WeChat', d: 'Results come back to WeChat; Feishu works too.', m: v('remote-wechat') },
         { t: 'AI agents on your computer can hand it tasks', d: 'One sentence in Claude Code or Codex and it gets done on the phone.', m: v('remote-computer'), wide: true },
       ],
@@ -190,12 +168,11 @@ export const copy = {
       ],
     },
     wall: {
-      kicker: 'Real results',
-      h: 'It actually does the work.',
+      h: 'More real recordings',
       sub: 'All real recordings from a test phone, with private content blurred. Several demos use apps popular in China; Mika works with any app.',
       items: [
         { t: 'Splash ads, skipped in a blink', m: v('skip-splash-ad') },
-        { t: 'Ask about this screen: "how should I reply?"', m: v('ask-screen-reply') },
+        { t: 'Most-used apps this week, ranked in seconds', m: v('data-app-usage') },
         { t: "This month's receipts in one PDF", m: v('files-receipts-pdf') },
         { t: 'Show it once and it learns', m: v('teach-skill') },
         { t: 'Book club poster, plus an A4 PDF', m: img('gen-poster') },
@@ -203,9 +180,7 @@ export const copy = {
       ],
     },
     trust: {
-      kicker: 'Peace of mind',
-      h1: 'Your phone talks',
-      h2: 'straight to your model.',
+      h: 'Privacy and safety',
       sub: 'There is no Mika server in between. What you say and what is on your screen go only to the model provider you set up.',
       points: [
         { t: 'No Mika server', d: 'API keys and memories are stored encrypted on the phone; conversations and run records stay on the device; update checks only contact GitHub.' },
@@ -218,8 +193,7 @@ export const copy = {
       providers: ['DeepSeek', 'Qwen', 'Kimi', 'Zhipu', 'Volcengine Ark', 'MiniMax', 'OpenAI', 'Anthropic', 'Gemini', 'xAI', 'OpenRouter', 'Mistral', 'Groq', 'Cloudflare Workers AI', 'Ollama', 'LM Studio'],
     },
     get: {
-      kicker: 'Free download',
-      h: 'Install it. Say something.',
+      h: 'Download Mika',
       dl: 'Download APK',
       arm: 'arm64 build',
       latest: 'Latest',
@@ -237,7 +211,7 @@ export const copy = {
       agentPrompt: 'Follow https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md to install Mika on the Android phone connected over USB.',
       copy: 'Copy',
       copied: 'Copied',
-      starH: 'Like it? Give it a star',
+      starH: 'Star it on GitHub',
       starD: 'Mika has no server and no marketing budget. Stars are how more people find it.',
     },
     foot: {

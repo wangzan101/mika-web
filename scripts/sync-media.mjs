@@ -27,6 +27,6 @@ for (const name of readdirSync(src).filter((f) => f.endsWith('.webp'))) {
   console.log('video', name);
 }
 
-// 首屏两屏演示 hero-you / hero-bg 是本仓库自己的录屏，直接放在 public/media，不在这里同步。
+// 首屏用的是 app-capsule-order（刷视频时点外卖），和其它录屏一样从 Mika 仓库同步。
 // 海报：介绍片首帧是白屏，取第 3 秒
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', '3', '-i', join(out, 'hero.mp4'), '-frames:v', '1', '-q:v', '4', join(out, 'hero.jpg')]);
