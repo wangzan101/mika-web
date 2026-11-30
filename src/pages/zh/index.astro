@@ -1,0 +1,7 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Home from '../../components/Home.astro';
+import { getBuildData } from '../../lib/github';
+const gh = await getBuildData();
+---
+<Layout lang="zh" gh={gh}><Home lang="zh" gh={gh} /></Layout>

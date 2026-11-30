@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import { copy, type Lang, REPO, RELEASES } from '../content';
+import { formatStars, type GitHubData } from '../lib/github';
+interface Props { lang: Lang; gh: GitHubData }
+const { lang, gh } = Astro.props;
+const t = copy[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const url = (l: Lang) => new URL(`${base}/${l}/`, Astro.site).href;
+const og = new URL(`${base}/media/hero.jpg`, Astro.site).href;
+const stars = gh.stars ? formatStars(gh.stars) : '';
+---
+<!doctype html>
+<html lang={t.htmlLang} data-lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>{t.title}</title>
+  <meta name="description" content={t.description} />
+  <meta name="theme-color" content="#05050A" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href={url(lang)} />
+  <link rel="alternate" hreflang="zh-CN" href={url('zh')} />
+  <link rel="alternate" hreflang="en" href={url('en')} />
+  <link rel="alternate" hreflang="x-default" href={url('zh')} />
+  <link rel="icon" type="image/png" href={`${base}/media/logo-128.png`} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={t.title} />
+  <meta property="og:description" content={t.description} />
+  <meta property="og:url" content={url(lang)} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <div class="nebula" aria-hidden="true"><div class="neb"></div><div class="stars"></div></div>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href={`${base}/${lang}/`}><img src={`${base}/media/logo-128.png`} width="28" height="28" alt="" />Mika</a>
+      <nav class="links" aria-label={lang === 'zh' ? '主导航' : 'Main'}>
+        <a href="#caps">{t.nav.caps}</a>
+        <a href="#anywhere">{t.nav.anywhere}</a>
+        <a href="#trust">{t.nav.trust}</a>
+        <a href="#get">{t.nav.get}</a>
+      </nav>
+      <div class="nav-r">
+        <a class="lang" href={`${base}/${other}/`} hreflang={other} aria-label={t.nav.switchLabel} data-lang-switch={other}>{t.nav.switchLang}</a>
+        <a class="gh" href={REPO} target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span data-gh="stars">{stars}</span>
+        </a>
+        <a class="btn btn-sm" data-gh-href="apk" href={gh.apk?.url ?? RELEASES} rel="noopener">{t.nav.dl}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="risk">{t.foot.risk} <a href={t.foot.disclaimerUrl} target="_blank" rel="noopener">{t.foot.disclaimer}</a></p>
+      <div class="foot-row">
+        <span class="by"><img src={`${base}/media/logo-128.png`} width="22" height="22" alt="" />© {new Date().getFullYear()} {t.foot.by} · Apache-2.0</span>
+        <nav aria-label={lang === 'zh' ? '页脚' : 'Footer'}>
+          {t.foot.links.map((l) => <a href={l.u} target="_blank" rel="noopener">{l.t}</a>)}
+          <a href={REPO} target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <a class="mobile-bar btn" data-gh-href="apk" href={gh.apk?.url ?? RELEASES} rel="noopener" hidden>
+    <span>{t.mobileBar}</span><small data-gh="apkSize">{gh.apk ? Math.round(gh.apk.size / 1048576) + ' MB' : ''}</small>
+  </a>
+
+  <script>
+    import { init } from '../scripts/site';
+    init();
+  </script>
+</body>
+</html>

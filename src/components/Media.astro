@@ -1,0 +1,23 @@
+---
+// 一段真实录屏或一张截图。视频不预加载，进入视口才加载播放（见 site.ts 的 initVideos）。
+import type { Media } from '../content';
+interface Props { m: Media; alt: string; class?: string; eager?: boolean }
+const { m, alt, class: cls, eager = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const src = (ext: string) => `${base}/media/${m.name}.${ext}`;
+---
+{m.kind === 'video' ? (
+  <video
+    class:list={['media', cls]}
+    data-src={src('mp4')}
+    poster={src('jpg')}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-label={alt}
+    data-eager={eager ? '' : undefined}
+  />
+) : (
+  <img class:list={['media', cls]} src={src('webp')} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+)}

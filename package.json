@@ -1,0 +1,14 @@
+{
+  "name": "mika-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync-media": "node scripts/sync-media.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  }
+}

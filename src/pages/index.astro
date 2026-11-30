@@ -1,0 +1,22 @@
+---
+// 根路径按浏览器语言跳到 /zh/ 或 /en/；记住用户手动选过的语言。
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Mika</title>
+  <meta name="robots" content="noindex" />
+  <link rel="alternate" hreflang="zh-CN" href={`${base}/zh/`} />
+  <link rel="alternate" hreflang="en" href={`${base}/en/`} />
+  <script is:inline define:vars={{ base }}>
+    var l = null;
+    try { l = localStorage.getItem('mika-lang'); } catch (e) {}
+    if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+    location.replace(base + '/' + l + '/' + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content={`0; url=${base}/zh/`} /></noscript>
+</head>
+<body style="background:#05050A"></body>
+</html>

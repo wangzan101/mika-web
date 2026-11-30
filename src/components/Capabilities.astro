@@ -1,0 +1,63 @@
+---
+// 8 类能力。桌面：手机钉在右边，往下滚依次切换（site.ts 的 initCaps）。手机：一个能力一张卡片。
+import Media from './Media.astro';
+import type { Copy } from '../content';
+interface Props { t: Copy }
+const { t } = Astro.props;
+const items = t.caps.items;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="caps" id="caps" aria-labelledby="caps-h">
+  <div class="wrap sec-head">
+    <p class="kicker">{t.caps.kicker}</p>
+    <h2 class="h2" id="caps-h">{t.caps.h}</h2>
+    <p class="lead">{t.caps.sub}</p>
+  </div>
+
+  <div class="caps-track" style={`--n:${items.length}`} data-caps>
+    <div class="caps-sticky">
+      <div class="wrap caps-grid">
+        <ol class="caps-list">
+          {items.map((it, i) => (
+            <li class:list={['cap', { on: i === 0 }]} data-cap={i}>
+              <button type="button" data-cap-go={i}>
+                <span class="cap-n">{pad(i)}</span>
+                <span class="cap-t">{it.t}</span>
+              </button>
+              <div class="cap-body"><div>
+                <p class="say">{it.say}</p>
+                <p class="cap-d">{it.d}</p>
+              </div></div>
+            </li>
+          ))}
+        </ol>
+        <div class="caps-stage">
+          <div class="caps-count" aria-hidden="true" data-caps-count>01</div>
+          <div class="phone glow">
+            <div class="screen">
+              {items.map((it, i) => (
+                <div class:list={['cap-shot', { on: i === 0 }]} data-cap-shot={i}>
+                  <Media m={it.m} alt={`${it.t}: ${it.say}`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap caps-cards">
+    {items.map((it, i) => (
+      <article class="cap-card">
+        <div class="phone"><div class="screen"><Media m={it.m} alt={`${it.t}: ${it.say}`} /></div></div>
+        <div>
+          <p class="cap-n">{pad(i)}</p>
+          <h3>{it.t}</h3>
+          <p class="say">{it.say}</p>
+          <p class="cap-d">{it.d}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

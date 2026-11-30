@@ -1,0 +1,159 @@
+---
+import Media from './Media.astro';
+import Capabilities from './Capabilities.astro';
+import { copy, type Lang, REPO, RELEASES } from '../content';
+import { formatMB, formatStars, type GitHubData } from '../lib/github';
+interface Props { lang: Lang; gh: GitHubData }
+const { lang, gh } = Astro.props;
+const t = copy[lang];
+const stars = gh.stars ? formatStars(gh.stars) : '10k+';
+const apkHref = gh.apk?.url ?? RELEASES;
+const dlIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>';
+const starIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>';
+---
+<!-- ① 首屏 -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="pill"><i></i><span data-gh="tag">{gh.tag ?? ''}</span><span class="sep" data-gh-show="tag" hidden={!gh.tag}>·</span>{t.hero.tag}</p>
+      <h1 id="hero-h">{t.hero.h1a}<br /><em>{t.hero.h1b}</em></h1>
+      <p class="lead">{t.hero.sub}</p>
+      <div class="btns">
+        <a class="btn btn-p" data-gh-href="apk" href={apkHref} rel="noopener"><Fragment set:html={dlIcon} />{t.hero.dl}<small data-gh="apkSize">{gh.apk ? formatMB(gh.apk.size) : ''}</small></a>
+        <a class="btn btn-s" href={REPO} target="_blank" rel="noopener"><Fragment set:html={starIcon} />{t.hero.star}</a>
+      </div>
+      <dl class="stats">
+        {t.hero.stats.map((s) => (
+          <div><dt>{s.label}</dt><dd data-gh={s.k === 'stars' ? 'stars' : undefined}>{s.k === 'stars' ? stars : s.k}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <div class="duo" role="img" aria-label={t.hero.duoAlt}>
+      <figure>
+        <div class="phone"><div class="screen"><Media m={{ name: 'hero-you', kind: 'video' }} alt="" eager /></div></div>
+        <figcaption>{t.hero.you}</figcaption>
+      </figure>
+      <div class="beam" aria-hidden="true"></div>
+      <figure>
+        <div class="phone glow"><div class="screen"><Media m={{ name: 'hero-bg', kind: 'video' }} alt="" eager /></div></div>
+        <figcaption class="hot"><i></i>{t.hero.bot}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ② 一分钟看懂 -->
+<section class="film" aria-labelledby="film-h">
+  <div class="wrap sec-head center">
+    <p class="kicker">{t.film.kicker}</p>
+    <h2 class="h2" id="film-h">{t.film.h}</h2>
+    <p class="lead">{t.film.sub}</p>
+  </div>
+  <div class="wrap">
+    <div class="film-frame"><Media m={{ name: 'hero', kind: 'video' }} alt={t.film.alt} /></div>
+  </div>
+</section>
+
+<!-- ③ 8 类能力 -->
+<Capabilities t={t} />
+
+<!-- ④ 在哪都能叫它 -->
+<section class="anywhere" id="anywhere" aria-labelledby="any-h">
+  <div class="wrap sec-head">
+    <p class="kicker">{t.anywhere.kicker}</p>
+    <h2 class="h2" id="any-h">{t.anywhere.h}</h2>
+  </div>
+  <div class="wrap any-grid">
+    {t.anywhere.items.map((it) => (
+      <article class:list={['glass', 'any-card', { wide: 'wide' in it && it.wide }]}>
+        <h3>{it.t}</h3>
+        <p>{it.d}</p>
+        {'wide' in it && it.wide
+          ? <div class="any-wide"><Media m={it.m} alt={it.t} /></div>
+          : <div class="phone sm"><div class="screen"><Media m={it.m} alt={it.t} /></div></div>}
+      </article>
+    ))}
+    {t.anywhere.more.map((it) => (
+      <article class="glass any-card text"><h3>{it.t}</h3><p>{it.d}</p></article>
+    ))}
+  </div>
+</section>
+
+<!-- ⑤ 真实成品墙 -->
+<section class="wall" aria-labelledby="wall-h">
+  <div class="wrap sec-head center">
+    <p class="kicker">{t.wall.kicker}</p>
+    <h2 class="h2" id="wall-h">{t.wall.h}</h2>
+    <p class="lead">{t.wall.sub}</p>
+  </div>
+  <div class="wall-row">
+    {t.wall.items.map((it) => (
+      <figure class="wall-item">
+        <div class="phone"><div class="screen"><Media m={it.m} alt={it.t} /></div></div>
+        <figcaption>{it.t}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<!-- ⑥ 放心用 -->
+<section class="trust" id="trust" aria-labelledby="trust-h">
+  <div class="wrap sec-head center">
+    <p class="kicker">{t.trust.kicker}</p>
+    <h2 class="h2" id="trust-h">{t.trust.h1}<br /><em>{t.trust.h2}</em></h2>
+    <p class="lead">{t.trust.sub}</p>
+  </div>
+  <div class="wrap">
+    <div class="flow" aria-hidden="true">
+      <span class="node">📱</span>
+      <span class="wire"><span class="ghost">Mika server</span></span>
+      <span class="node">✦</span>
+    </div>
+    <div class="points">
+      {t.trust.points.map((p) => (<div class="glass point"><h3>{p.t}</h3><p>{p.d}</p></div>))}
+    </div>
+    <div class="models">
+      <h3>{t.trust.models}</h3>
+      <p>{t.trust.modelsSub}</p>
+    </div>
+  </div>
+  <div class="marquee" aria-label={t.trust.models}>
+    <div class="marquee-in">
+      {[0, 1].map((k) => t.trust.providers.map((p) => <span aria-hidden={k === 1 ? 'true' : undefined}>{p}</span>))}
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ 下载与上手 -->
+<section class="get" id="get" aria-labelledby="get-h">
+  <div class="wrap get-grid">
+    <div class="glass get-main">
+      <p class="kicker">{t.get.kicker}</p>
+      <h2 class="h2" id="get-h">{t.get.h}</h2>
+      <div class="btns">
+        <a class="btn btn-p btn-lg" data-gh-href="apk" href={apkHref} rel="noopener"><Fragment set:html={dlIcon} />{t.get.dl}<small data-gh="apkSize">{gh.apk ? formatMB(gh.apk.size) : ''}</small></a>
+        <a class="btn btn-s" data-gh-href="apkArm" data-gh-show="apkArm" href={gh.apkArm?.url ?? RELEASES} rel="noopener" hidden={!gh.apkArm}>{t.get.arm}<small data-gh="apkArmSize">{gh.apkArm ? formatMB(gh.apkArm.size) : ''}</small></a>
+      </div>
+      <p class="rel">{t.get.latest} <b data-gh="tag">{gh.tag ?? ''}</b> · <a data-gh-href="release" href={gh.releaseUrl ?? RELEASES} target="_blank" rel="noopener">{t.get.notes}</a></p>
+      <ul class="reqs">{t.get.reqs.map((r) => <li>{r}</li>)}</ul>
+
+      <h3 class="steps-h">{t.get.stepsH}</h3>
+      <ol class="steps">
+        {t.get.steps.map((s, i) => (<li><span class="n">{i + 1}</span><div><b>{s.t}</b><p>{s.d}</p></div></li>))}
+      </ol>
+      <p class="try">{t.get.tryIt}</p>
+    </div>
+    <div class="get-side">
+      <div class="glass agent">
+        <h3>{t.get.agentH}</h3>
+        <p>{t.get.agentD}</p>
+        <div class="prompt"><code data-copy-src>{t.get.agentPrompt}</code><button type="button" class="btn btn-s btn-sm" data-copy data-label-done={t.get.copied}>{t.get.copy}</button></div>
+      </div>
+      <div class="glass star">
+        <h3>{t.get.starH}</h3>
+        <p>{t.get.starD}</p>
+        <a class="btn btn-s" href={REPO} target="_blank" rel="noopener"><Fragment set:html={starIcon} />Star · <span data-gh="stars">{stars}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
